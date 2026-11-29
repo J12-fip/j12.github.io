@@ -1,0 +1,107 @@
+<!doctype html><html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Яндекс Музыка — «Давно не слушали» (прототип)</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;800&display=swap" rel="stylesheet">
+<style>
+:root{--accent:#FFFF54;--like:#DF5D3B;--bg:#FFF;--card:#F7F7F7;--hl:#E1E1E1;--text:#000;--body:#191919;--t2:#828282;--tab:#B1B1B1;--wa:#CFF24D;--wb:#99B338;--page:#e6e6ea;--rip:rgba(0,0,0,.08);--ctl:#fff}
+:root[data-theme=dark]{--bg:#000;--card:#141414;--hl:#1E1E1E;--text:#FFF;--body:#E7E7E7;--tab:#808080;--page:#111;--rip:rgba(255,255,255,.12);--ctl:#1e1e1e}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--page);font-family:Onest,Manrope,-apple-system,Arial,sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh;padding-top:env(safe-area-inset-top);overflow:hidden;color:var(--text)}
+#tg{margin:10px 0 4px;font:500 14px Onest,Arial,sans-serif;padding:8px 16px;border-radius:999px;border:.5px solid var(--t2);background:var(--ctl);color:var(--text);cursor:pointer}
+#w{position:relative;margin:6px auto 14px;overflow:hidden;box-shadow:0 0 0 12px #0d0d0d}
+#st{position:absolute;left:0;top:0;width:591px;height:1280px;background:var(--bg);overflow:hidden;font-size:24px;transform-origin:0 0;user-select:none}
+#sc{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none}#sc::-webkit-scrollbar,.hs::-webkit-scrollbar{display:none}
+#doc{position:relative;height:2240px}
+.a{position:absolute}.e{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t2{color:var(--t2)}.rp{overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:var(--rip);transform:scale(0);animation:rp .4s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(1);opacity:0}}
+.h{position:absolute;left:24px;height:60px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:36px;letter-spacing:-.02em}.h svg{width:20px;height:20px}
+.cv{position:relative;overflow:hidden;--d:20px;flex:none}
+.cv i{position:absolute;inset:8%;border-radius:50%;background:linear-gradient(135deg,#7FD6F2,#B07CE8)}
+.cv b{position:absolute;left:47.5%;top:47.5%;width:5%;height:5%;border-radius:50%;background:#000}
+.cv s{display:none;position:absolute;left:50%;top:50%;width:var(--d);height:var(--d);margin:calc(var(--d)/-2);border-radius:50%;background:var(--accent)}
+.on .cv s{display:block}.alc .cv{--d:30px}
+.hs{display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
+.col{width:542px;flex:none;scroll-snap-align:start}
+.row{position:relative;width:542px;height:117px;cursor:pointer}.row.on{background:var(--hl)}
+.row .cv{position:absolute;left:24px;top:18px;border-radius:12px}
+.tt{position:absolute;left:123px;top:28px;width:345px;line-height:28px;font-weight:500;color:var(--body)}
+.ts{position:absolute;left:123px;top:64px;width:345px;line-height:26px;font-size:21px;color:var(--t2)}
+#al{padding:0 24px;gap:24px;scroll-padding:0 24px}
+.alc{position:relative;width:246px;height:330px;flex:none;scroll-snap-align:start;cursor:pointer}
+.alc .cv{border-radius:15px}.alc .tt{left:0;top:258px;width:246px}.alc .ts{left:0;top:294px;width:246px}
+#sb,#ab,#tb,#nv{position:absolute;left:0;width:591px;background:var(--bg);z-index:5}
+#sb{top:0;height:64px;font-weight:800;font-size:22px}#ab{top:64px;height:56px}#tb{top:1125px;height:80px}#nv{top:1205px;height:75px;color:#aaa}
+.pk{position:absolute;top:1031px;height:85px;width:50px;border-radius:24px;background:var(--card);z-index:5}
+#mp{position:absolute;left:24px;top:1031px;width:541px;height:85px;border-radius:24px;background:var(--card);z-index:6}
+.tab{position:absolute;top:0;width:80px;height:80px;border:0;background:none;color:var(--tab);display:flex;align-items:center;justify-content:center;border-radius:40px;cursor:pointer}
+#pp{width:48px;height:48px;left:482px;top:18px;border:0;background:none;color:var(--text);border-radius:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#ts{position:absolute;left:50%;top:950px;transform:translateX(-50%);background:var(--card);padding:14px 26px;border-radius:30px;font-size:21px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none;white-space:nowrap}#ts.s{opacity:1}
+#wv{left:24px;top:167px;width:541px;height:100px;border-radius:36px;color:#fff;text-align:center;padding-top:14px;background:linear-gradient(110deg,var(--wa),var(--wb),var(--wa),var(--wb));background-size:300% 100%;animation:wv 6s ease-in-out infinite alternate}
+@keyframes wv{to{background-position:100% 0}}@media(prefers-reduced-motion:reduce){#wv{animation:none}}
+button:focus-visible,.row:focus-visible,.alc:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+@media(max-width:500px){#w{box-shadow:none}#tg{display:none}}
+</style></head><body>
+<button id="tg">Светлая тема</button>
+<div id="w"><div id="st">
+<div id="sc"><div id="doc"></div></div>
+<div id="sb"><span class="a" style="left:40px;top:17px">15:23</span><svg class="a" style="left:468px;top:20px" width="90" height="26" viewBox="0 0 90 26" fill="currentColor"><path d="M2 20h5v-5H2zM11 20h5V10h-5zM20 20h5V6h-5zM29 20h5V2h-5z"/><rect x="52" y="3" width="32" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="55" y="6" width="18" height="10" rx="2"/></svg></div>
+<div id="ab"><span class="a" style="left:24px;top:8px;font-size:32px;font-weight:800;letter-spacing:-.02em">Коллекция</span>
+<svg class="a" style="left:382px;top:11px" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3"><circle cx="18" cy="11" r="6.5"/><path d="M6 30a12 9 0 0 1 24 0"/></svg>
+<svg class="a" style="left:456px;top:11px" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3"><path d="M3 12h30M3 24h30"/><circle cx="12" cy="12" r="4.5" fill="var(--bg)"/><circle cx="24" cy="24" r="4.5" fill="var(--bg)"/></svg>
+<svg class="a" style="left:529px;top:11px" width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3"><circle cx="15" cy="15" r="10"/><path d="M23 23l9 9"/></svg></div>
+<div class="pk" style="left:-40px"></div><div class="pk" style="left:580px"></div><div id="mp"></div>
+<div id="tb"></div>
+<div id="nv"><svg width="591" height="75" viewBox="0 0 591 75" fill="none" stroke="currentColor" stroke-width="3"><path d="M123 29v22M131 29v22M139 29v22"/><circle cx="297" cy="40" r="11"/><path d="M468 28l-10 12 10 12"/></svg></div>
+<div id="ts">Вне прототипа</div>
+</div></div>
+<script>
+const D={tracks:[
+{title:"Let It Whip (Single Version)",artist:"Dazz Band",ago:"8 мес. назад",style:"sunset"},
+{title:"This Fffire",artist:"Franz Ferdinand",ago:"9 мес. назад",style:"lime"},
+{title:"Harvey",artist:"Her’s",ago:"7 мес. назад",style:"lavender"},
+{title:"Help!",artist:"The Beatles",ago:"6 мес. назад",style:"coral"},
+{title:"Судно",artist:"Molchat Doma",ago:"5 мес. назад",style:"vinyl"},
+{title:"Somewhere Only We Know",artist:"Keane",ago:"3 мес. назад",style:"lime"},
+{title:"Silhouettes of You",artist:"Isaac Gracie",ago:"3 мес. назад",style:"lavender"},
+{title:"Пластинки",artist:"Дурной Вкус",ago:"4 мес. назад",style:"sunset"},
+{title:"Чувство боли",artist:"Картинки",ago:"10 мес. назад",style:"coral"}],
+albums:[
+{title:"Bleach, Vol. 4",artist:"Anime De Japan",ago:"4 мес. назад",style:"lime"},
+{title:"A Like Supreme",artist:"SAMURAI",ago:"6 мес. назад",style:"coral"},
+{title:"Тепло от холодных рук",artist:"Англия",ago:"1 год назад",style:"lavender"},
+{title:"короткая тропинка к сумасшедшему дому",artist:"конец солнечных дней",ago:"8 мес. назад",style:"sunset"}],
+sd:[{title:"interruptor - Slowed",artist:"zero pill",style:"vinyl"},{title:"Never Fade Away",artist:"SAMURAI, Refused",style:"coral"},{title:"Морозобой",artist:"Zmey Gorynich",style:"lavender"}]};
+const G={sunset:["#E6209B","#FF8F1F"],lime:["#CFF24D","#99B338"],lavender:["#7C6CD0","#A596E8"],coral:["#DF5D3B","#7A1F1A"]};
+const HP="M18 30C5 21 4 11 10.500 8c3.500-1.500 6 .5 7.500 3 1.500-2.500 4-4.500 7.500-3C32 11 31 21 18 30z";
+const $=s=>document.querySelector(s);let k=1,drag=0,act="s0",pl=0,M=D.sd[0];
+const cv=(s,z,r)=>`<div class="cv" style="width:${z}px;height:${z}px;border-radius:${r}px;background:${s=="vinyl"?"#000":`linear-gradient(135deg,${G[s][0]},${G[s][1]})`}">${s=="vinyl"?"<i></i><b></b>":""}<s></s></div>`;
+const dots='<svg class="a" style="left:486px;top:35px" width="24" height="48" viewBox="0 0 24 48" fill="var(--t2)"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="24" r="3"/><circle cx="12" cy="36" r="3"/></svg>';
+const row=(d,sub,key,i)=>`<div class="row rp" tabindex="0" ${key?`data-k="${key}" data-i="${i}"`:""}>${cv(d.style,81,12)}<div class="tt e">${d.title}</div><div class="ts e">${sub}</div>${dots}</div>`;
+const chev='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.500"><path d="M6 2l9 8-9 8"/></svg>';
+let h='<div id="wv" class="a"><div style="font-size:21px;font-weight:500">Моя волна по коллекции</div><div style="font-size:33px;font-weight:800;line-height:44px">▶ Коллекция</div></div>';
+h+='<div class="a t2" style="left:0;width:591px;top:281px;text-align:center;font-size:21px">У вашей музыки есть <span style="color:var(--wa)">цвет</span></div>';
+h+='<svg class="a" style="left:24px;top:352px" width="98" height="93" viewBox="0 0 36 34"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F0795F"/><stop offset="1" stop-color="#8E2A1E"/></linearGradient></defs><path d="'+HP+'" fill="url(#g)"/></svg>';
+h+='<div class="a" style="left:136px;top:366px;font-size:42px;font-weight:800;letter-spacing:-.02em;line-height:50px;display:flex;gap:10px;align-items:center">Мне нравится<span style="width:20px;height:20px;display:block">'+chev+'</span></div><div class="a t2" style="left:136px;top:416px;font-size:21px">250 треков</div>';
+h+='<div class="a" style="left:0;top:452px">'+D.sd.map((d,i)=>row(d,d.artist,"s",i)).join("")+'</div>';
+h+='<div class="h" style="top:860px">Давно не слушали'+chev+'</div><div class="a hs" id="pa" data-s="542" style="left:0;top:934px;width:591px;height:351px">'+[0,1,2].map(c=>'<div class="col">'+D.tracks.slice(c*3,c*3+3).map((d,j)=>row(d,d.ago+" · "+d.artist,"t",c*3+j)).join("")+'</div>').join("")+'</div>';
+h+='<div class="h" style="top:1341px">Забытые альбомы'+chev+'</div><div class="a hs" id="al" data-s="270" style="left:0;top:1415px;width:591px;height:330px">'+D.albums.map((d,i)=>`<div class="alc rp" tabindex="0" data-k="a" data-i="${i}">${cv(d.style,246,15)}<div class="tt e">${d.title}</div><div class="ts e">${d.ago} · ${d.artist}</div></div>`).join("")+'</div>';
+h+='<div class="h" style="top:1800px;font-size:42px">Ещё у вас в Коллекции</div>'+[["Плейлисты","Мне нравится, Эксклюзив…","coral"],["Альбомы","EROSION, Bleach, Vol. 2…","lavender"]].map((x,i)=>`<div class="a" style="left:0;top:${1874+i*117}px">${row({title:x[0],style:x[2]},x[1])}</div>`).join("");
+$("#doc").innerHTML=h;
+const ic=['<path d="M18 5L12 5M18 5l-6 6" fill="none"/>','','',''];
+const burst=(()=>{let p="";for(let i=0;i<14;i++){const a=(i*360/14+10)*Math.PI/180,r=i%2?12:17;p+=`M${18+5*Math.cos(a)} ${18+5*Math.sin(a)}L${18+r*Math.cos(a)} ${18+r*Math.sin(a)}`}return p})();
+const S=(n,b)=>`<svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">${b}</svg>`;
+const tabs=[S(0,`<path d="${burst}"/>`),S(0,'<rect x="7" y="5" width="7" height="26" rx="3"/><rect x="20" y="5" width="7" height="26" rx="3"/>'),S(0,'<rect x="7" y="4" width="22" height="28" rx="4"/><circle cx="18" cy="4" r="4" fill="var(--bg)"/>'),`<svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="${HP}" transform="translate(0 -4)"/><path d="M5 26q13 10 26 0" fill="none"/></svg>`];
+$("#tb").innerHTML=[74,222,369,517].map((x,i)=>`<button class="tab rp" data-n="${i}" aria-label="Вкладка ${i+1}" style="left:${x-40}px;${i==3?"color:var(--text)":""}">${tabs[i]}</button>`).join("");
+function mini(){$("#mp").innerHTML=`<div class="a" style="left:13px;top:11px">${cv(M.style,63,8)}</div><div class="a e" style="left:87px;top:15px;width:320px;line-height:28px;font-weight:500">${M.title}</div><div class="a e t2" style="left:87px;top:44px;width:320px;line-height:26px;font-size:21px">${M.artist}</div><svg class="a" style="left:420px;top:25px" width="34" height="34" viewBox="0 0 36 36" fill="var(--like)"><path d="${HP}"/></svg><button id="pp" class="a rp" aria-label="${pl?"Пауза":"Играть"}"><svg width="36" height="36" viewBox="0 0 36 36" fill="currentColor">${pl?'<rect x="8" y="5" width="7" height="26" rx="2"/><rect x="21" y="5" width="7" height="26" rx="2"/>':'<path d="M10 5v26l22-13z"/>'}</svg></button>`}
+function sync(){document.querySelectorAll("[data-k]").forEach(r=>r.classList.toggle("on",r.dataset.k+r.dataset.i==act));mini()}
+function toast(){const t=$("#ts");t.classList.add("s");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("s"),1500)}
+document.addEventListener("pointerdown",e=>{const el=e.target.closest(".rp");if(!el)return;const b=el.getBoundingClientRect(),s=document.createElement("span");s.className="rip";s.style.cssText=`left:${(e.clientX-b.left)/k-120}px;top:${(e.clientY-b.top)/k-120}px;width:240px;height:240px`;el.appendChild(s);setTimeout(()=>s.remove(),420)});
+document.addEventListener("click",e=>{if(drag){drag=0;return}const r=e.target.closest("[data-k]");if(r){const id=r.dataset.k+r.dataset.i;if(act==id)pl=!pl;else{act=id;pl=1;const d=({t:D.tracks,a:D.albums,s:D.sd})[r.dataset.k][+r.dataset.i];M={title:d.title,artist:d.artist,style:d.style}}sync();return}
+if(e.target.closest("#pp")){pl=!pl;sync();return}const t=e.target.closest(".tab");if(t&&t.dataset.n!="3")toast()});
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.matches("[data-k]"))e.target.click()});
+document.querySelectorAll(".hs").forEach(el=>{let sx,sl,dn=0;el.addEventListener("pointerdown",e=>{if(e.pointerType!="mouse")return;dn=1;drag=0;sx=e.clientX;sl=el.scrollLeft;el.style.scrollSnapType="none"});
+addEventListener("pointermove",e=>{if(!dn)return;const dx=(e.clientX-sx)/k;if(Math.abs(dx)>5)drag=1;el.scrollLeft=sl-dx});
+addEventListener("pointerup",()=>{if(!dn)return;dn=0;el.style.scrollSnapType="";const s=+el.dataset.s;el.scrollTo({left:Math.round(el.scrollLeft/s)*s,behavior:"smooth"})})});
+$("#tg").onclick=()=>{const r=document.documentElement,d=r.dataset.theme=="dark";r.dataset.theme=d?"light":"dark";$("#tg").textContent=d?"Тёмная тема":"Светлая тема"};
+function fit(){const n=innerWidth<=500;k=Math.min(1,(innerWidth-(n?0:40))/591,(innerHeight-(n?0:84))/1280);const w=$("#w");w.style.width=591*k+"px";w.style.height=1280*k+"px";w.style.borderRadius=n?0:56*k+"px";$("#st").style.transform=`scale(${k})`}
+addEventListener("resize",fit);fit();sync();$("#sc").scrollTop=720;
+</script></body></html>
